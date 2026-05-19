@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manchi Fest 2026 | Colorful & Stunning</title>
+  <meta name="description" content="A vibrant cultural celebration and cricket tournament on 30 May 2026." />
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800;900&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+  <!-- Preloader Split Doors -->
+  <div class="preloader" id="preloader">
+    <div class="preloader-door-left"></div>
+    <div class="preloader-door-right"></div>
+    <div class="preloader-content">
+      <img src="/fest1.png.jpeg" alt="Manchi Fest Logo" class="preloader-img"
+        onerror="this.src='https://via.placeholder.com/600x300?text=Upload+fest1.png.jpeg'" />
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#hero" class="nav-brand">Manchi Fest</a>
+      <span class="nav-host">by Youth Council Manchi</span>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#cricket">Cricket</a>
+        <a href="#teams">Teams</a>
+        <a href="#gallery">Gallery</a>
+      </div>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+      <div class="video-overlay">
+        <video autoplay muted loop playsinline class="hero-bg-video">
+          <source src="bgg.mp4" type="video/mp4" id="hero-local-vid">
+        </video>
+      </div>
+      <div class="hero-gradient-overlay"></div>
+      <canvas id="particles-canvas" class="particles"></canvas>
+      <div class="hero-content">
+        <img src="/fest1.png.jpeg" alt="Manchi Fest" class="hero-main-logo"
+          onerror="this.src='https://via.placeholder.com/600x300?text=Upload+fest1.png.jpeg'" />
+        <h1 class="hero-title" style="display: none;">MANCHI <span>FEST</span> 2026</h1>
+        <p class="hero-subtitle">The Ultimate Clash of Colors, Culture & Cricket</p>
+
+        <div class="countdown" id="countdown">
+          <div class="countdown-item"><span id="days">00</span><small>Days</small></div>
+          <div class="countdown-item"><span id="hours">00</span><small>Hours</small></div>
+          <div class="countdown-item"><span id="mins">00</span><small>Mins</small></div>
+          <div class="countdown-item"><span id="secs">00</span><small>Secs</small></div>
+        </div>
+
+        <div class="hero-actions">
+          <a href="#cricket" class="btn btn-primary glow">Join Tournament</a>
+          <a href="#teams" class="btn btn-secondary">Discover Teams</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section about">
+      <div class="container reveal">
+        <h2 class="section-title">The Festival</h2>
+        <div class="about-grid">
+          <div class="about-text glass-card">
+            <p>Welcome to <strong>Manchi Fest 2026</strong>! This year, we are turning up the heat with vibrant colors,
+              electrifying performances, and the most anticipated community cricket tournament of the year.</p>
+            <div class="stats-grid mt-4">
+              <div class="stat"><span class="stat-number">4</span><span class="stat-label">Teams</span></div>
+              <div class="stat"><span class="stat-number">30</span><span class="stat-label">May 2026</span></div>
+              <div class="stat"><span class="stat-number">10k+</span><span class="stat-label">Fans</span></div>
+            </div>
+          </div>
+          <div class="about-image glass-card hover-zoom" style="overflow: hidden; padding: 0;">
+            <img src="/about-image.jpg" alt="Manchi Fest Event Highlights"
+              style="width: 100%; height: 100%; object-fit: cover; display: block;">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Night Games Carnival Section (30th May) -->
+    <section id="night-games" class="section night-games">
+      <div class="night-glow-overlay"></div>
+      <div class="container reveal">
+        <div class="timeline-banner">
+          <span class="date">30th May</span>
+          <span class="title">Night Games Carnival</span>
+        </div>
+
+        <h2 class="section-title night-title">Under the Lights</h2>
+        <p class="night-subtitle">An unforgettable night filled with fun, laughter, competition, and village spirit
+          under the lights.</p>
+
+        <div class="night-games-grid" style="grid-template-columns: 1fr; max-width: 600px; margin: 0 auto;">
+          <!-- Tug of War -->
+          <div class="night-card glass-dark hover-zoom">
+            <div class="night-card-img" style="height: 280px; background: #0a0f1a;">
+              <img src="/tow.png" alt="Tug of war under lights"
+                style="object-fit: cover; object-position: center; width: 100%; height: 100%; image-rendering: auto;" />
+            </div>
+            <div class="night-card-content">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+                <h3 style="margin:0;">Tug of War</h3>
+                <span
+                  style="background:var(--accent-orange); color:#111; padding:4px 12px; border-radius:30px; font-weight:800; font-size:0.9rem;">7:30
+                  PM</span>
+              </div>
+              <p>Raw strength and village pride clash under the lights. The ultimate showdown of the festival night!</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-bridge">
+          <div class="line"></div>
+          <div class="next-day">Leads into 31st May Main Fest</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cricket Tournament -->
+    <section id="cricket" class="section cricket">
+      <div class="container reveal">
+
+        <!-- Section Header -->
+        <div class="cricket-header">
+          <div class="cricket-header-icon">
+            🏏
+          </div>
+          <div>
+            <h2 class="section-title" style="color: var(--accent-green); margin-bottom:0.5rem;">🏏 Underarm Cricket
+              Tournament</h2>
+            <p class="cricket-meta">11s Underarm Cricket &nbsp;|&nbsp; 📍 Manchi School Ground &nbsp;|&nbsp; 🗓️ 31st May 2026</p>
+            <p class="cricket-meta" style="margin-top:0.4rem; color: var(--accent-blue); font-weight:700;">🏆 Presented by <strong>Youth Council Manchi</strong></p>
+          </div>
+        </div>
+
+        <div class="cricket-layout">
+
+          <!-- Left: Teams -->
+          <div class="cricket-teams-col">
+            <h3 class="col-heading">⚔️ Participating Teams</h3>
+            <div class="teams-vertical">
+              <div class="team-row glass-card">
+                <div class="team-logo t1">DB</div>
+                <div class="team-row-info">
+                  <span class="team-name">Dubai Brothers</span>
+                  <span class="team-badge">Team 1</span>
+                </div>
+              </div>
+              <div class="team-row glass-card">
+                <div class="team-logo t2">MS</div>
+                <div class="team-row-info">
+                  <span class="team-name">MA Stealer</span>
+                  <span class="team-badge">Team 2</span>
+                </div>
+              </div>
+              <div class="team-row glass-card">
+                <div class="team-logo t3">DG</div>
+                <div class="team-row-info">
+                  <span class="team-name">Dubai Guys</span>
+                  <span class="team-badge">Team 3</span>
+                </div>
+              </div>
+              <div class="team-row glass-card">
+                <div class="team-logo t4">MT</div>
+                <div class="team-row-info">
+                  <span class="team-name">MK Traders</span>
+                  <span class="team-badge">Team 4</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Prizes -->
+          <div class="cricket-prizes-col">
+            <h3 class="col-heading">🏆 Prize Pool</h3>
+
+            <!-- 1st Prize -->
+            <div class="prize-card prize-gold glass-card">
+              <div class="prize-trophy">
+                <div class="prize-trophy-emoji">🏆</div>
+              </div>
+              <div class="prize-info">
+                <span class="prize-label">🥇 1st Prize — Champions</span>
+                <span class="prize-amount">₹33,333</span>
+                <span class="prize-sub">+ Winners Trophy + Medals</span>
+              </div>
+            </div>
+
+            <!-- 2nd Prize -->
+            <div class="prize-card prize-silver glass-card">
+              <div class="prize-trophy">
+                <div class="prize-trophy-emoji" style="filter: grayscale(0.4);">🥈</div>
+              </div>
+              <div class="prize-info">
+                <span class="prize-label">🥈 2nd Prize — Runners Up</span>
+                <span class="prize-amount">₹22,222</span>
+                <span class="prize-sub">+ Runners Up Trophy + Medals</span>
+              </div>
+            </div>
+
+            <!-- Individual Awards -->
+            <div class="individual-prizes glass-card">
+              <h4 style="color: var(--accent-yellow); margin-bottom:1rem;">🌟 Individual Awards</h4>
+              <ul class="awards-list">
+                <li><span>🏏</span> Best Batsman</li>
+                <li><span>🎳</span> Best Bowler</li>
+                <li><span>⭐</span> Player of the Tournament</li>
+                <li><span>🧤</span> Best Fielder</li>
+              </ul>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Cricket photo banner -->
+        <div class="cricket-banner-img reveal">
+          <img src="https://images.unsplash.com/photo-1540747913346-19212a4c6c1d?q=80&w=1200&auto=format&fit=crop"
+            alt="Cricket Action" onerror="this.parentNode.style.display='none'" />
+          <div class="cricket-banner-overlay">
+            <p>"The spirit of the game lives in every village"</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <section id="gallery" class="section gallery">
+      <div class="container reveal">
+        <h2 class="section-title">Festival Memories</h2>
+        <p class="memories-subtitle"
+          style="text-align:center; color: var(--text-secondary); margin-top:-1.5rem; margin-bottom:3rem; font-size:1.1rem; letter-spacing:1px; font-weight:500;">
+          Glimpses of Manchi Fest 2025 (Season 1)</p>
+        <div class="gallery-grid">
+          <div class="gallery-item hover-zoom"
+            style="overflow:hidden; border-radius:12px; box-shadow: 0 10px 20px rgba(0,0,0,0.15);"><img
+              src="/memory1.jpg" alt="Manchi Fest 2025" style="width:100%; height:100%; object-fit:cover;"></div>
+          <div class="gallery-item tall hover-zoom"
+            style="overflow:hidden; border-radius:12px; box-shadow: 0 10px 20px rgba(0,0,0,0.15);"><img
+              src="/memory2.jpg" alt="Manchi Fest 2025 Winners" style="width:100%; height:100%; object-fit:cover;">
+          </div>
+          <div class="gallery-item hover-zoom"
+            style="overflow:hidden; border-radius:12px; box-shadow: 0 10px 20px rgba(0,0,0,0.15);"><img
+              src="/memory3.jpg" alt="Manchi Fest 2025 Celebrations" style="width:100%; height:100%; object-fit:cover;">
+          </div>
+          <div class="gallery-item wide hover-zoom"
+            style="overflow:hidden; border-radius:12px; box-shadow: 0 10px 20px rgba(0,0,0,0.15);"><img
+              src="/memory5.jpg" alt="Manchi Fest 2025 Tournament" style="width:100%; height:100%; object-fit:cover;">
+          </div>
+          <div class="gallery-item tall hover-zoom"
+            style="overflow:hidden; border-radius:12px; box-shadow: 0 10px 20px rgba(0,0,0,0.15);"><img
+              src="/memory4.jpg" alt="Manchi Fest 2025 Moments" style="width:100%; height:100%; object-fit:cover;">
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="footer-brand">
+        <img src="/fest1.png.jpeg
+        " alt="Manchi Fest" style="max-width: 150px; margin-bottom: 10px;" onerror="this.style.display='none'" />
+        <h3>Manchi Fest 2026</h3>
+        <p>Colors, Culture, Cricket.</p>
+        <p style="margin-top:0.5rem; color: var(--accent-blue); font-size:0.9rem; font-weight:700;">Hosted by Youth Council Manchi</p>
+      </div>
+      <div class="footer-links">
+        <a href="#about">About</a>
+        <a href="#cricket">Cricket</a>
+        <a href="#teams">Teams</a>
+      </div>
+      <div class="footer-socials">
+        <a href="#" aria-label="Instagram">IG</a>
+        <a href="#" aria-label="Facebook">FB</a>
+        <a href="#" aria-label="Twitter">TW</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Manchi Fest. Organised by <strong>Youth Council Manchi</strong>. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="/main.js"></script>
+</body>
+
+</html>
