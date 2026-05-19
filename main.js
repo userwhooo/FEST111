@@ -25,25 +25,24 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
+  const navLinks = document.getElementById('nav-links');
+
+  if (navToggle && navLinks) {
   navToggle.addEventListener('click', () => {
-    const links = document.querySelector('.nav-links');
-    if (links.style.display === 'flex') {
-      links.style.display = 'none';
-    } else {
-      links.style.display = 'flex';
-      links.style.flexDirection = 'column';
-      links.style.position = 'absolute';
-      links.style.top = '100%';
-      links.style.left = '0';
-      links.style.width = '100%';
-      links.style.background = '#fff';
-      links.style.padding = '2rem 5%';
-      links.style.boxShadow = '0 10px 20px rgba(0,0,0,0.1)';
-    }
+    const isOpen = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
   });
 
-  // Countdown Timer to 30 May 2026
-  const targetDate = new Date('May 30, 2026 00:00:00').getTime();
+  navLinks.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+  }
+
+  // Countdown Timer to 31 May 2026
+  const targetDate = new Date('May 31, 2026 00:00:00').getTime();
   
   const daysEl = document.getElementById('days');
   const hoursEl = document.getElementById('hours');
@@ -136,7 +135,8 @@ function initParticles() {
   }
 
   function createParticles() {
-    let numberOfParticles = (canvas.width * canvas.height) / 8000; // slightly more dense
+    const density = window.innerWidth < 768 ? 12000 : 8000;
+    let numberOfParticles = Math.min((canvas.width * canvas.height) / density, 80);
     particlesArray = [];
     for (let i = 0; i < numberOfParticles; i++) {
       particlesArray.push(new Particle());

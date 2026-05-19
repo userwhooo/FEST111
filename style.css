@@ -28,6 +28,7 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
 }
 
 body {
@@ -36,6 +37,18 @@ body {
   font-family: var(--font-body);
   line-height: 1.6;
   overflow-x: hidden;
+  width: 100%;
+  max-width: 100vw;
+}
+
+img, video, canvas {
+  max-width: 100%;
+  height: auto;
+}
+
+main {
+  overflow-x: hidden;
+  width: 100%;
 }
 
 h1, h2, h3, h4 {
@@ -188,12 +201,21 @@ a {
 }
 
 .nav-container {
+  position: relative;
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 5%;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 1rem;
+}
+
+.nav-brand-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
 }
 
 .nav-brand {
@@ -201,16 +223,17 @@ a {
   font-size: 1.8rem;
   font-weight: 900;
   color: var(--accent-orange);
+  line-height: 1.1;
 }
 
 .nav-host {
-  font-size: 0.75rem;
+  font-size: 0.7rem;
   font-weight: 700;
   color: var(--accent-blue);
-  letter-spacing: 1px;
+  letter-spacing: 0.5px;
   text-transform: uppercase;
-  opacity: 0.8;
-  margin-left: -1rem;
+  opacity: 0.85;
+  line-height: 1.2;
 }
 
 .nav-links {
@@ -245,6 +268,23 @@ a {
   background-color: var(--text-primary);
   border-radius: 2px;
   transition: 0.3s;
+}
+
+.nav-links.open {
+  display: flex !important;
+  flex-direction: column;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  padding: 1.5rem 5%;
+  gap: 1.25rem;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
 }
 
 /* Hero Section */
@@ -424,6 +464,15 @@ a {
   background: linear-gradient(135deg, var(--accent-yellow) 0%, var(--accent-orange) 100%);
   color: white;
   border: none;
+  overflow: hidden;
+  padding: 0;
+}
+
+.about-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 /* Cricket Section – Redesigned */
@@ -476,48 +525,115 @@ a {
   border-bottom: 2px solid var(--accent-green);
   padding-bottom: 0.5rem;
 }
-/* Team rows */
-.teams-vertical {
-  display: flex;
-  flex-direction: column;
+/* Premium team cards */
+.teams-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
   gap: 1rem;
 }
-.team-row {
-  display: flex;
-  align-items: center;
-  gap: 1.2rem;
-  padding: 1rem 1.5rem;
-  border-left: 5px solid var(--accent-green);
-  transition: all 0.3s ease;
-}
-.team-row:hover {
-  transform: translateX(6px);
-  box-shadow: 0 8px 20px rgba(76,175,80,0.15);
-}
-.team-row .team-logo {
-  width: 60px;
-  height: 60px;
-  font-size: 1.2rem;
-  margin-bottom: 0;
-  flex-shrink: 0;
-}
-.team-row-info {
+
+.team-card {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 0.2rem;
+  align-items: center;
+  text-align: center;
+  padding: 1.5rem 1rem;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
 }
+
+.team-card-glow {
+  position: absolute;
+  inset: -50%;
+  background: radial-gradient(circle at 50% 0%, rgba(76, 175, 80, 0.25), transparent 55%);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.team-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(76, 175, 80, 0.45);
+  box-shadow:
+    0 16px 40px rgba(76, 175, 80, 0.2),
+    0 0 28px rgba(0, 136, 204, 0.12);
+}
+
+.team-card:hover .team-card-glow {
+  opacity: 1;
+}
+
+.team-logo {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: #fff;
+  margin-bottom: 0.85rem;
+  flex-shrink: 0;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.team-card:hover .team-logo {
+  transform: scale(1.08);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+.team-logo.t1 { background: linear-gradient(135deg, #1b5e20, #4caf50); }
+.team-logo.t2 { background: linear-gradient(135deg, #0d47a1, #42a5f5); }
+.team-logo.t3 { background: linear-gradient(135deg, #e65100, #ff9800); }
+.team-logo.t4 { background: linear-gradient(135deg, #b71c1c, #ef5350); }
+.team-logo.t5 { background: linear-gradient(135deg, #4a148c, #ab47bc); }
+
 .team-name {
   font-family: var(--font-heading);
-  font-size: 1.2rem;
+  font-size: 1.05rem;
   font-weight: 800;
   color: var(--text-primary);
+  margin-bottom: 0.35rem;
+  line-height: 1.25;
 }
+
 .team-badge {
-  font-size: 0.8rem;
+  font-size: 0.72rem;
   color: var(--accent-green);
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 1px;
+  letter-spacing: 1.5px;
+}
+
+.cricket-section-title {
+  color: var(--accent-green) !important;
+  margin-bottom: 0.5rem !important;
+  text-align: left;
+}
+
+.cricket-presenter {
+  margin-top: 0.4rem;
+  color: var(--accent-blue);
+  font-weight: 700;
+}
+
+.prize-silver-emoji {
+  filter: grayscale(0.4);
+}
+
+.awards-heading {
+  color: var(--accent-yellow);
+  margin-bottom: 1rem;
 }
 /* Prizes */
 .prize-card {
@@ -611,9 +727,39 @@ a {
   text-align: center;
 }
 
-.team-card h3 {
-  font-size: 1.4rem;
-  color: var(--text-primary);
+/* Night Games Carnival */
+.night-games-single {
+  grid-template-columns: 1fr;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.night-card-img-tall {
+  height: 280px;
+  background: #0a0f1a;
+}
+
+.night-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.night-card-header h3 {
+  margin: 0;
+}
+
+.night-time-badge {
+  background: var(--accent-orange);
+  color: #111;
+  padding: 4px 12px;
+  border-radius: 30px;
+  font-weight: 800;
+  font-size: 0.9rem;
+  white-space: nowrap;
 }
 
 /* Night Games Carnival */
@@ -745,22 +891,78 @@ a {
 }
 
 /* Gallery Grid */
+.memories-subtitle {
+  text-align: center;
+  color: var(--text-secondary);
+  margin-top: -1.5rem;
+  margin-bottom: 3rem;
+  font-size: 1.1rem;
+  letter-spacing: 1px;
+  font-weight: 500;
+}
+
 .gallery-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  grid-auto-rows: 250px;
+  grid-auto-rows: minmax(200px, 250px);
   gap: 1.5rem;
+  width: 100%;
 }
+
 .gallery-item {
+  position: relative;
   border-radius: 12px;
-  transition: transform var(--timing-smooth);
+  overflow: hidden;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+  transition: transform var(--timing-smooth), box-shadow var(--timing-smooth);
+  min-width: 0;
 }
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
 .gallery-item:hover {
   transform: scale(1.02);
-  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.14);
 }
+
 .gallery-item.tall { grid-row: span 2; }
 .gallery-item.wide { grid-column: span 2; }
+
+.gallery-item.featured {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+.gallery-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 1rem 1.25rem;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.75), transparent);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.5px;
+}
+
+.footer-logo {
+  max-width: 150px;
+  margin-bottom: 10px;
+  display: block;
+}
+
+.footer-host {
+  margin-top: 0.5rem;
+  color: var(--accent-blue);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
 
 /* Footer */
 .footer {
@@ -896,12 +1098,263 @@ a {
 
 /* Responsive */
 @media (max-width: 992px) {
-  .about-grid, .cricket-grid { grid-template-columns: 1fr; }
-  .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+  .about-grid,
+  .cricket-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .cricket-section-title {
+    text-align: center;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: minmax(180px, 220px);
+  }
+
+  .gallery-item.featured {
+    grid-column: span 2;
+    grid-row: span 1;
+  }
+
+  .teams-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
+
 @media (max-width: 768px) {
-  .nav-links, .nav-cta { display: none; }
-  .nav-toggle { display: flex; }
-  .countdown { justify-content: center; }
-  .footer-content { flex-direction: column; text-align: center; }
+  .section {
+    padding: 4rem 0;
+  }
+
+  .section-title {
+    font-size: clamp(1.75rem, 6vw, 2.25rem);
+    margin-bottom: 2.5rem;
+    letter-spacing: 1px;
+  }
+
+  .container {
+    padding: 0 1.25rem;
+  }
+
+  .nav-container {
+    padding: 0 1.25rem;
+  }
+
+  .nav-brand {
+    font-size: 1.35rem;
+  }
+
+  .nav-host {
+    font-size: 0.62rem;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .nav-toggle {
+    display: flex;
+  }
+
+  .hero {
+    min-height: 100svh;
+    padding-top: 72px;
+  }
+
+  .hero-content {
+    padding: 0 1.25rem;
+  }
+
+  .hero-main-logo {
+    max-width: min(92vw, 380px);
+  }
+
+  .hero-subtitle {
+    font-size: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .countdown {
+    gap: 0.65rem;
+    margin-bottom: 2rem;
+  }
+
+  .countdown-item {
+    min-width: 0;
+    flex: 1 1 calc(50% - 0.65rem);
+    max-width: calc(50% - 0.35rem);
+    padding: 0.75rem 0.5rem;
+  }
+
+  .countdown-item span {
+    font-size: clamp(1.6rem, 7vw, 2rem);
+  }
+
+  .countdown-item small {
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.85rem;
+    width: 100%;
+    max-width: 320px;
+    margin: 0 auto;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+    padding: 0.9rem 1.5rem;
+    font-size: 0.9rem;
+  }
+
+  .about-grid {
+    gap: 2rem;
+  }
+
+  .about-image {
+    height: 280px;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+  }
+
+  .stat-number {
+    font-size: 1.75rem;
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+  }
+
+  .cricket-header {
+    flex-direction: column;
+    text-align: center;
+    gap: 1rem;
+    padding: 1.5rem;
+  }
+
+  .cricket-meta {
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  .teams-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .team-card {
+    flex-direction: row;
+    text-align: left;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+  }
+
+  .team-logo {
+    margin-bottom: 0;
+    width: 52px;
+    height: 52px;
+    font-size: 1rem;
+  }
+
+  .team-name {
+    margin-bottom: 0.2rem;
+    font-size: 1rem;
+  }
+
+  .prize-card {
+    flex-direction: column;
+    text-align: center;
+    padding: 1.25rem;
+  }
+
+  .prize-amount {
+    font-size: 1.6rem;
+  }
+
+  .awards-list {
+    grid-template-columns: 1fr;
+  }
+
+  .cricket-banner-img {
+    height: 200px;
+  }
+
+  .cricket-banner-overlay p {
+    font-size: 1rem;
+  }
+
+  .gallery-grid {
+    grid-template-columns: 1fr;
+    grid-auto-rows: auto;
+  }
+
+  .gallery-item,
+  .gallery-item.tall,
+  .gallery-item.wide,
+  .gallery-item.featured {
+    grid-column: span 1;
+    grid-row: span 1;
+    min-height: 220px;
+  }
+
+  .gallery-item.featured {
+    min-height: 320px;
+  }
+
+  .memories-subtitle {
+    font-size: 0.95rem;
+    margin-bottom: 2rem;
+    padding: 0 0.5rem;
+  }
+
+  .night-games {
+    padding: 5rem 0;
+  }
+
+  .night-subtitle {
+    font-size: 1rem;
+    margin-bottom: 2.5rem;
+    padding: 0 0.5rem;
+  }
+
+  .night-card-img-tall {
+    height: 220px;
+  }
+
+  .timeline-bridge .next-day {
+    font-size: 0.8rem;
+    padding: 0.6rem 1.25rem;
+    text-align: center;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .footer-links {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .preloader-img {
+    width: min(90vw, 320px);
+  }
+}
+
+@media (max-width: 380px) {
+  .countdown-item {
+    flex: 1 1 45%;
+  }
+
+  .nav-brand {
+    font-size: 1.2rem;
+  }
 }
